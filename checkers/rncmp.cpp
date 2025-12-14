@@ -1,22 +1,14 @@
 #include "testlib.h"
-#include <cmath>
-
-using namespace std;
+#include "aij.h"
 
 const double EPS = 1.5E-5;
 
-int main(int argc, char *argv[]) {
-    setName("compare two sequences of doubles, maximal absolute error = %.10f", EPS);
+int main(int argc, char *argv[])
+{
+    setName("compare two sequences of doubles, max absolute or relative error = %.5f", EPS);
     registerTestlibCmd(argc, argv);
 
-    int n = 0;
-    while (!ans.seekEof()) {
-        n++;
-        double j = ans.readDouble();
-        double p = ouf.readDouble();
-        if (fabs(j - p) > EPS + 1E-15)
-            quitf(_wa, "%d%s numbers differ - expected: '%.10f', found: '%.10f'", n, englishEnding(n).c_str(), j, p);
-    }
+    aij::doubleCompareAbsArray(ouf, ans, EPS);
 
-    quitf(_ok, "%d numbers", n);
+    quitf(_ok, "");
 }
