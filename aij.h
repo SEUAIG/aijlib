@@ -23,7 +23,7 @@ namespace aij
     {
         while (!ans.seekEof())
         {
-            doubleCompareComplex(ans, ouf, eps);
+            doubleCompareComplex(ouf, ans, eps);
         }
     }
 
@@ -48,7 +48,7 @@ namespace aij
     {
         while (!ans.seekEof())
         {
-            doubleCompareAbs(ans, ouf, eps);
+            doubleCompareAbs(ouf, ans, eps);
         }
     }
 
@@ -120,7 +120,9 @@ namespace aij
     /// @param ans
     void lcmp(InStream &ouf, InStream &ans)
     {
-        using std::string, std::stringstream, std::vector;
+        using std::string;
+        using std::stringstream;
+        using std::vector;
         auto compareWords = [](const string &a, const string &b) -> bool
         {
             vector<string> va, vb;
@@ -231,4 +233,4 @@ namespace aij
         }
     }
 
-};
+}
